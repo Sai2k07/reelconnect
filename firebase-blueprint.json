@@ -1,0 +1,369 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Profile",
+      "description": "Public marketplace directory profile for a video editor or client (no PII).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["editor", "client"],
+          "description": "Marketplace persona chosen during registration."
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Display name shown in the directory."
+        },
+        "editingSoftware": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Tools and software used by an editor."
+        },
+        "experience": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Summary of editing experience and notable work."
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "pattern": "^(|https?://.*)$",
+          "description": "Optional external HTTPS profile photo URL."
+        },
+        "videoNeed": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Video editing requirements posted by a client."
+        },
+        "coverPreset": {
+          "type": "string",
+          "enum": ["tidal", "glacier", "amber", "sakura", "midnight", "aurora", "prismatic"],
+          "description": "Selected visual backdrop preset when no photo URL is set."
+        },
+        "portfolioCount": {
+          "type": "integer",
+          "description": "Cached count of portfolio samples (0 to 12)."
+        },
+        "primaryReelTitle": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Title of the first featured portfolio sample."
+        },
+        "primaryReelUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "pattern": "^(|https?://.*)$",
+          "description": "URL of the first featured portfolio sample."
+        },
+        "accountStatus": {
+          "type": "string",
+          "enum": ["active", "inactive", "suspended"],
+          "description": "Account lifecycle status managed by admins."
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether the profile appears in public marketplace directory listings."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "fullName",
+        "editingSoftware",
+        "experience",
+        "photoUrl",
+        "videoNeed",
+        "coverPreset",
+        "portfolioCount",
+        "primaryReelTitle",
+        "primaryReelUrl",
+        "accountStatus",
+        "isPublished",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated PII and login activity record readable only by the owner and admins.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "contactNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "role": {
+          "type": "string",
+          "enum": ["editor", "client"]
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "accountStatus": {
+          "type": "string",
+          "enum": ["active", "inactive", "suspended"]
+        },
+        "totalLoginDays": {
+          "type": "integer",
+          "description": "Distinct calendar days the user has signed in."
+        },
+        "lastLoginDateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "email",
+        "contactNumber",
+        "role",
+        "fullName",
+        "accountStatus",
+        "totalLoginDays",
+        "lastLoginDateKey",
+        "lastLoginAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PortfolioSample": {
+      "title": "PortfolioSample",
+      "description": "Portfolio link or reel belonging to a video editor.",
+      "type": "object",
+      "properties": {
+        "editorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "url": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 1000,
+          "pattern": "^https?://.*$"
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["video", "image", "link"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["editorId", "title", "url", "mediaType", "createdAt"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "Saved bookmark referencing another marketplace profile.",
+      "type": "object",
+      "properties": {
+        "targetUserId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["targetUserId", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct 1-on-1 message thread keyed by sorted participant UIDs.",
+      "type": "object",
+      "properties": {
+        "participantIds": {
+          "type": "array",
+          "description": "Sorted two-element array of distinct participant UIDs."
+        },
+        "editorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantAName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "participantBName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "participantARole": {
+          "type": "string",
+          "enum": ["editor", "client"]
+        },
+        "participantBRole": {
+          "type": "string",
+          "enum": ["editor", "client"]
+        },
+        "lastMessage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "participantIds",
+        "editorId",
+        "clientId",
+        "participantAName",
+        "participantBName",
+        "participantARole",
+        "participantBRole",
+        "lastMessage",
+        "lastMessageAt",
+        "createdAt"
+      ]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Immutable chat message sent inside a conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 260,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["conversationId", "senderId", "body", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Marker document designating a verified Super Admin UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Public directory profiles (no PII) readable by verified users when active and published."
+    },
+    "/profiles/{userId}/samples/{sampleId}": {
+      "schema": { "$ref": "#/entities/PortfolioSample" },
+      "description": "Portfolio samples owned by an editor profile."
+    },
+    "/profiles/{userId}/favorites/{targetUserId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "Private saved bookmarks belonging to the owning user."
+    },
+    "/user_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Isolated PII and login telemetry accessible strictly by owner or admin."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "1-on-1 direct message threads scoped strictly to the two participants."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Immutable chat messages gated by parent conversation membership."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin allowlist managed exclusively by existing admins."
+    }
+  }
+}

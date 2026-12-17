@@ -1,0 +1,30 @@
+node_modules/
+build/
+dist/
+dev-dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Signing keys & certificates (never commit)
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+
+# Android / Gradle generated artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+
+# iOS / Xcode generated artifacts
+ios/App/build/
+ios/DerivedData/
+ios/App/DerivedData/
+ios/App/Pods/
+ios/App/App/public/

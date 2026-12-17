@@ -1,0 +1,41 @@
+name: Build iOS App (Verification)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    name: Build REELCONNECT iOS
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Build web assets
+        run: npm run build
+
+      - name: Sync Capacitor iOS project (Swift Package Manager)
+        run: npx cap sync ios
+
+      - name: Verify iOS Release build
+        run: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build

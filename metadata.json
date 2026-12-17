@@ -1,0 +1,6 @@
+{
+  "name": "REELCONNECT",
+  "description": "Video editing freelancer marketplace connecting editors and clients with portfolios, direct messaging, and a Liquid Glass interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
